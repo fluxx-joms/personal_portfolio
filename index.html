@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOMARI - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            background: rgba(59, 130, 246, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; left: 20%; animation-delay: 1s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; left: 30%; animation-delay: 2s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 40%; animation-delay: 3s; }
+        .particle:nth-child(5) { width: 4px; height: 4px; left: 50%; animation-delay: 4s; }
+        .particle:nth-child(6) { width: 6px; height: 6px; left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { width: 3px; height: 3px; left: 70%; animation-delay: 1.5s; }
+        .particle:nth-child(8) { width: 5px; height: 5px; left: 80%; animation-delay: 2.5s; }
+        .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-delay: 3.5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        /* Glowing effects */
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 40px rgba(59, 130, 246, 0.2);
+        }
+        
+        .glow-purple {
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.3), 0 0 40px rgba(147, 51, 234, 0.2);
+        }
+        
+        /* Hover animations */
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Text animations */
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Profile picture animation */
+        .profile-pic {
+            animation: profileFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes profileFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Navigation active state */
+        .nav-active {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 3px solid #3b82f6;
+        }
+        
+        /* Skill bars animation */
+        .skill-bar {
+            animation: skillGrow 2s ease-out;
+        }
+        
+        @keyframes skillGrow {
+            from { width: 0%; }
+        }
+        
+        /* Project card hover effect */
+        .project-card {
+            transition: all 0.3s ease;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .project-card:hover {
+            transform: scale(1.05);
+            background: rgba(30, 41, 59, 0.9);
+        }
+        
+        /* Music visualizer animations */
+        .music-wave {
+            animation: musicWave 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes musicWave {
+            0%, 100% { height: 20px; }
+            50% { height: 60px; }
+        }
+        
+        .music-wave:nth-child(1) { animation-delay: 0s; }
+        .music-wave:nth-child(2) { animation-delay: 0.1s; }
+        .music-wave:nth-child(3) { animation-delay: 0.2s; }
+        .music-wave:nth-child(4) { animation-delay: 0.3s; }
+        .music-wave:nth-child(5) { animation-delay: 0.4s; }
+        .music-wave:nth-child(6) { animation-delay: 0.5s; }
+        .music-wave:nth-child(7) { animation-delay: 0.6s; }
+        .music-wave:nth-child(8) { animation-delay: 0.7s; }
+        
+        /* Album cover rotation */
+        .album-rotate {
+            animation: albumSpin 10s linear infinite;
+        }
+        
+        @keyframes albumSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .album-rotate.paused {
+            animation-play-state: paused;
+        }
+        
+        /* Music card animations */
+        .music-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .music-card:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 41, 59, 0.9);
+        }
+        
+        .music-card.playing {
+            border: 2px solid #3b82f6;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Progress bar animation */
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        /* Floating music notes */
+        .music-note {
+            position: absolute;
+            font-size: 24px;
+            animation: floatNote 4s ease-in-out infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes floatNote {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+            100% { transform: translateY(0px) rotate(360deg); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body class="animated-bg min-h-screen text-white overflow-x-hidden">
+    <!-- Floating Particles -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 h-full w-64 bg-slate-900/90 backdrop-blur-lg z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300" id="sidebar">
+        <div class="p-6">
+            <div class="text-center mb-8">
+                <!-- Profile Picture Placeholder -->
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 p-1 profile-pic">
+                    <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-2xl font-bold">
+                        J
+                    </div>
+                </div>
+                <h2 class="text-xl font-bold text-blue-400">JOMARI</h2>
+                <p class="text-sm text-gray-400">Full Stack Developer</p>
+            </div>
+            
+            <ul class="space-y-2">
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-800 transition-colors nav-active" data-page="home">
+                    <span class="mr-3">🏠</span> Home
+                </a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-800 transition-colors" data-page="about">
+                    <span class="mr-3">👨‍💻</span> About
+                </a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-800 transition-colors" data-page="skills">
+                    <span class="mr-3">⚡</span> Skills
+                </a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-800 transition-colors" data-page="projects">
+                    <span class="mr-3">💼</span> Projects
+                </a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-800 transition-colors" data-page="music">
+                    <span class="mr-3">🎵</span> Music
+                </a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg hover:bg-slate-800 transition-colors" data-page="contact">
+                    <span class="mr-3">📧</span> Contact
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button class="lg:hidden fixed top-4 left-4 z-50 bg-slate-800 p-2 rounded-lg" id="menuBtn">
+        <span class="block w-6 h-0.5 bg-white mb-1"></span>
+        <span class="block w-6 h-0.5 bg-white mb-1"></span>
+        <span class="block w-6 h-0.5 bg-white"></span>
+    </button>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 min-h-screen relative z-10">
+        <!-- Home Page -->
+        <div id="home" class="page active min-h-screen flex items-center justify-center p-8">
+            <div class="text-center max-w-4xl mx-auto">
+                <h1 class="text-6xl lg:text-8xl font-bold mb-6 fade-in-up">
+                    <span class="bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
+                        JOMARI
+                    </span>
+                </h1>
+                <p class="text-xl lg:text-2xl text-gray-300 mb-8 fade-in-up" style="animation-delay: 0.2s;">
+                    Full Stack Developer & Creative Problem Solver
+                </p>
+                <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto fade-in-up" style="animation-delay: 0.4s;">
+                    Crafting digital experiences with modern technologies and innovative solutions
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up" style="animation-delay: 0.6s;">
+                    <button class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold transition-all hover-lift glow-blue">
+                        View My Work
+                    </button>
+                    <button class="border border-purple-500 hover:bg-purple-500 px-8 py-3 rounded-lg font-semibold transition-all hover-lift">
+                        Download CV
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page hidden min-h-screen p-8 lg:p-16">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl lg:text-6xl font-bold mb-12 text-center slide-in-left">
+                    About <span class="text-blue-400">Me</span>
+                </h2>
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6 fade-in-up">
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            Hello! I'm JOMARI, a passionate full-stack developer with a love for creating 
+                            innovative digital solutions. With expertise in modern web technologies, 
+                            I bring ideas to life through clean, efficient code.
+                        </p>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            My journey in programming started with curiosity and has evolved into a 
+                            professional career focused on delivering exceptional user experiences 
+                            and robust backend systems.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 mt-8">
+                            <div class="bg-slate-800/50 p-4 rounded-lg hover-lift">
+                                <h3 class="text-blue-400 font-semibold mb-2">Experience</h3>
+                                <p class="text-gray-300">3+ Years</p>
+                            </div>
+                            <div class="bg-slate-800/50 p-4 rounded-lg hover-lift">
+                                <h3 class="text-purple-400 font-semibold mb-2">Projects</h3>
+                                <p class="text-gray-300">50+ Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center fade-in-up" style="animation-delay: 0.3s;">
+                        <div class="w-64 h-64 mx-auto rounded-full bg-gradient-to-r from-blue-500 to-purple-600 p-2 profile-pic">
+                            <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-6xl font-bold">
+                                J
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Page -->
+        <div id="skills" class="page hidden min-h-screen p-8 lg:p-16">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl lg:text-6xl font-bold mb-12 text-center slide-in-left">
+                    My <span class="text-purple-400">Skills</span>
+                </h2>
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="space-y-8 fade-in-up">
+                        <h3 class="text-2xl font-semibold text-blue-400 mb-6">Frontend Development</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-300">JavaScript/TypeScript</span>
+                                    <span class="text-blue-400">90%</span>
+                                </div>
+                                <div class="bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full skill-bar" style="width: 90%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-300">React/Next.js</span>
+                                    <span class="text-blue-400">85%</span>
+                                </div>
+                                <div class="bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full skill-bar" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-300">CSS/Tailwind</span>
+                                    <span class="text-blue-400">95%</span>
+                                </div>
+                                <div class="bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full skill-bar" style="width: 95%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-8 fade-in-up" style="animation-delay: 0.3s;">
+                        <h3 class="text-2xl font-semibold text-purple-400 mb-6">Backend Development</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-300">Node.js/Express</span>
+                                    <span class="text-purple-400">80%</span>
+                                </div>
+                                <div class="bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full skill-bar" style="width: 80%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-300">Python/Django</span>
+                                    <span class="text-purple-400">75%</span>
+                                </div>
+                                <div class="bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full skill-bar" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-300">Database/SQL</span>
+                                    <span class="text-purple-400">85%</span>
+                                </div>
+                                <div class="bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full skill-bar" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Page -->
+        <div id="projects" class="page hidden min-h-screen p-8 lg:p-16">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl lg:text-6xl font-bold mb-12 text-center slide-in-left">
+                    My <span class="text-green-400">Projects</span>
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="project-card rounded-xl p-6 hover-lift fade-in-up">
+                        <div class="w-full h-48 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            🚀
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-blue-400">E-Commerce Platform</h3>
+                        <p class="text-gray-400 mb-4">Full-stack e-commerce solution with React and Node.js</p>
+                        <div class="flex gap-2 mb-4">
+                            <span class="bg-blue-600 text-xs px-2 py-1 rounded">React</span>
+                            <span class="bg-green-600 text-xs px-2 py-1 rounded">Node.js</span>
+                            <span class="bg-purple-600 text-xs px-2 py-1 rounded">MongoDB</span>
+                        </div>
+                        <button class="w-full bg-slate-700 hover:bg-slate-600 py-2 rounded-lg transition-colors">
+                            View Project
+                        </button>
+                    </div>
+                    
+                    <div class="project-card rounded-xl p-6 hover-lift fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="w-full h-48 bg-gradient-to-br from-green-500 to-blue-600 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            📱
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-green-400">Mobile App Dashboard</h3>
+                        <p class="text-gray-400 mb-4">React Native app with real-time analytics</p>
+                        <div class="flex gap-2 mb-4">
+                            <span class="bg-blue-600 text-xs px-2 py-1 rounded">React Native</span>
+                            <span class="bg-yellow-600 text-xs px-2 py-1 rounded">Firebase</span>
+                        </div>
+                        <button class="w-full bg-slate-700 hover:bg-slate-600 py-2 rounded-lg transition-colors">
+                            View Project
+                        </button>
+                    </div>
+                    
+                    <div class="project-card rounded-xl p-6 hover-lift fade-in-up" style="animation-delay: 0.4s;">
+                        <div class="w-full h-48 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg mb-4 flex items-center justify-center text-4xl">
+                            🎨
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-purple-400">Design System</h3>
+                        <p class="text-gray-400 mb-4">Comprehensive UI component library</p>
+                        <div class="flex gap-2 mb-4">
+                            <span class="bg-blue-600 text-xs px-2 py-1 rounded">React</span>
+                            <span class="bg-pink-600 text-xs px-2 py-1 rounded">Storybook</span>
+                        </div>
+                        <button class="w-full bg-slate-700 hover:bg-slate-600 py-2 rounded-lg transition-colors">
+                            View Project
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Music Page -->
+        <div id="music" class="page hidden min-h-screen p-8 lg:p-16 relative overflow-hidden">
+            <!-- Floating Music Notes -->
+            <div class="music-note" style="top: 10%; left: 10%; animation-delay: 0s;">🎵</div>
+            <div class="music-note" style="top: 20%; right: 15%; animation-delay: 1s;">🎶</div>
+            <div class="music-note" style="top: 60%; left: 20%; animation-delay: 2s;">🎵</div>
+            <div class="music-note" style="bottom: 30%; right: 10%; animation-delay: 3s;">🎶</div>
+            
+            <div class="max-w-6xl mx-auto relative z-10">
+                <h2 class="text-4xl lg:text-6xl font-bold mb-4 text-center slide-in-left">
+                    <span class="text-pink-400">December Avenue</span> Playlist
+                </h2>
+                <p class="text-center text-gray-400 mb-12 fade-in-up">My favorite tracks from December Avenue 🎸</p>
+                
+                <!-- Music Visualizer -->
+                <div class="flex justify-center items-end space-x-2 mb-12 fade-in-up">
+                    <div class="music-wave bg-gradient-to-t from-pink-500 to-purple-500 w-3 rounded-full"></div>
+                    <div class="music-wave bg-gradient-to-t from-blue-500 to-cyan-500 w-3 rounded-full"></div>
+                    <div class="music-wave bg-gradient-to-t from-green-500 to-emerald-500 w-3 rounded-full"></div>
+                    <div class="music-wave bg-gradient-to-t from-yellow-500 to-orange-500 w-3 rounded-full"></div>
+                    <div class="music-wave bg-gradient-to-t from-red-500 to-pink-500 w-3 rounded-full"></div>
+                    <div class="music-wave bg-gradient-to-t from-purple-500 to-indigo-500 w-3 rounded-full"></div>
+                    <div class="music-wave bg-gradient-to-t from-cyan-500 to-blue-500 w-3 rounded-full"></div>
+                    <div class="music-wave bg-gradient-to-t from-emerald-500 to-green-500 w-3 rounded-full"></div>
+                </div>
+                
+                <!-- Current Playing -->
+                <div class="bg-gradient-to-r from-slate-800/80 to-slate-900/80 backdrop-blur-lg rounded-2xl p-8 mb-8 fade-in-up glow-purple">
+                    <div class="flex flex-col lg:flex-row items-center gap-8">
+                        <div class="relative">
+                            <div class="w-32 h-32 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 p-1 album-rotate" id="currentAlbum">
+                                <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-4xl">
+                                    🎸
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 rounded-full bg-black/20"></div>
+                        </div>
+                        <div class="flex-1 text-center lg:text-left">
+                            <h3 class="text-2xl font-bold text-pink-400 mb-2" id="currentSong">Kung 'Di Rin Lang Ikaw</h3>
+                            <p class="text-gray-400 mb-4" id="currentArtist">December Avenue</p>
+                            <div class="bg-slate-700 rounded-full h-2 mb-4">
+                                <div class="bg-gradient-to-r from-pink-500 to-purple-500 h-2 rounded-full progress-bar" style="width: 45%" id="progressBar"></div>
+                            </div>
+                            <div class="flex justify-between text-sm text-gray-400 mb-6">
+                                <span id="currentTime">2:15</span>
+                                <span id="totalTime">5:02</span>
+                            </div>
+                            <div class="flex justify-center lg:justify-start items-center space-x-6">
+                                <button class="text-2xl hover:text-pink-400 transition-colors" id="prevBtn">⏮️</button>
+                                <button class="text-4xl hover:text-pink-400 transition-colors" id="playBtn">▶️</button>
+                                <button class="text-2xl hover:text-pink-400 transition-colors" id="nextBtn">⏭️</button>
+                                <button class="text-2xl hover:text-pink-400 transition-colors ml-4" id="shuffleBtn">🔀</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Playlist -->
+                <div class="grid gap-4 fade-in-up" style="animation-delay: 0.3s;">
+                    <h3 class="text-2xl font-semibold text-pink-400 mb-4">🎵 Complete Playlist</h3>
+                    
+                    <div class="music-card rounded-xl p-4 cursor-pointer playing" data-song="Kung 'Di Rin Lang Ikaw" data-duration="5:02">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-xl">
+                                🎸
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-pink-400">Kung 'Di Rin Lang Ikaw</h4>
+                                <p class="text-gray-400 text-sm">December Avenue</p>
+                            </div>
+                            <div class="text-gray-400 text-sm">5:02</div>
+                            <div class="text-pink-400">🔊</div>
+                        </div>
+                    </div>
+                    
+                    <div class="music-card rounded-xl p-4 cursor-pointer" data-song="Sa Ngalan Ng Pag-Ibig" data-duration="4:45">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center text-xl">
+                                💙
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-blue-400">Sa Ngalan Ng Pag-Ibig</h4>
+                                <p class="text-gray-400 text-sm">December Avenue</p>
+                            </div>
+                            <div class="text-gray-400 text-sm">4:45</div>
+                            <div class="text-blue-400">▶️</div>
+                        </div>
+                    </div>
+                    
+                    <div class="music-card rounded-xl p-4 cursor-pointer" data-song="Huling Sandali" data-duration="4:32">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-xl">
+                                💚
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-green-400">Huling Sandali</h4>
+                                <p class="text-gray-400 text-sm">December Avenue</p>
+                            </div>
+                            <div class="text-gray-400 text-sm">4:32</div>
+                            <div class="text-green-400">▶️</div>
+                        </div>
+                    </div>
+                    
+                    <div class="music-card rounded-xl p-4 cursor-pointer" data-song="Eroplanong Papel" data-duration="3:58">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center text-xl">
+                                ✈️
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-yellow-400">Eroplanong Papel</h4>
+                                <p class="text-gray-400 text-sm">December Avenue</p>
+                            </div>
+                            <div class="text-gray-400 text-sm">3:58</div>
+                            <div class="text-yellow-400">▶️</div>
+                        </div>
+                    </div>
+                    
+                    <div class="music-card rounded-xl p-4 cursor-pointer" data-song="Dahan" data-duration="4:21">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center text-xl">
+                                ❤️
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-red-400">Dahan</h4>
+                                <p class="text-gray-400 text-sm">December Avenue</p>
+                            </div>
+                            <div class="text-gray-400 text-sm">4:21</div>
+                            <div class="text-red-400">▶️</div>
+                        </div>
+                    </div>
+                    
+                    <div class="music-card rounded-xl p-4 cursor-pointer" data-song="Bulong" data-duration="4:15">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-xl">
+                                🌙
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-purple-400">Bulong</h4>
+                                <p class="text-gray-400 text-sm">December Avenue</p>
+                            </div>
+                            <div class="text-gray-400 text-sm">4:15</div>
+                            <div class="text-purple-400">▶️</div>
+                        </div>
+                    </div>
+                    
+                    <div class="music-card rounded-xl p-4 cursor-pointer" data-song="Kahit 'Di Mo Alam" data-duration="4:38">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl">
+                                🌊
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-cyan-400">Kahit 'Di Mo Alam</h4>
+                                <p class="text-gray-400 text-sm">December Avenue</p>
+                            </div>
+                            <div class="text-gray-400 text-sm">4:38</div>
+                            <div class="text-cyan-400">▶️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page hidden min-h-screen p-8 lg:p-16">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl lg:text-6xl font-bold mb-12 text-center slide-in-left">
+                    Get In <span class="text-yellow-400">Touch</span>
+                </h2>
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="space-y-8 fade-in-up">
+                        <div class="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg hover-lift">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-xl">
+                                📧
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-blue-400">Email</h3>
+                                <p class="text-gray-400">jomari@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg hover-lift">
+                            <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center text-xl">
+                                📱
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-green-400">Phone</h3>
+                                <p class="text-gray-400">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 p-4 bg-slate-800/50 rounded-lg hover-lift">
+                            <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center text-xl">
+                                🌐
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-purple-400">LinkedIn</h3>
+                                <p class="text-gray-400">linkedin.com/in/jomari</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-800/50 p-8 rounded-xl fade-in-up" style="animation-delay: 0.3s;">
+                        <h3 class="text-2xl font-semibold mb-6 text-yellow-400">Send Message</h3>
+                        <p class="text-sm text-yellow-300 mb-4 bg-yellow-900/20 p-3 rounded-lg border border-yellow-600/30">
+                            📝 Demo Form - This is a sample contact form for portfolio demonstration
+                        </p>
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Your Name" class="w-full p-3 bg-slate-700 rounded-lg border border-slate-600 focus:border-blue-500 focus:outline-none transition-colors">
+                            <input type="email" placeholder="Your Email" class="w-full p-3 bg-slate-700 rounded-lg border border-slate-600 focus:border-blue-500 focus:outline-none transition-colors">
+                            <textarea placeholder="Your Message" rows="4" class="w-full p-3 bg-slate-700 rounded-lg border border-slate-600 focus:border-blue-500 focus:outline-none transition-colors resize-none"></textarea>
+                            <button type="button" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 py-3 rounded-lg font-semibold hover-lift glow-blue transition-all">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Navigation functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const sidebar = document.getElementById('sidebar');
+        const menuBtn = document.getElementById('menuBtn');
+
+        // Page navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = link.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(nav => nav.classList.remove('nav-active'));
+                link.classList.add('nav-active');
+                
+                // Show target page
+                pages.forEach(page => {
+                    page.classList.add('hidden');
+                    page.classList.remove('active');
+                });
+                
+                const targetElement = document.getElementById(targetPage);
+                targetElement.classList.remove('hidden');
+                targetElement.classList.add('active');
+                
+                // Close mobile menu
+                if (window.innerWidth < 1024) {
+                    sidebar.classList.add('-translate-x-full');
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth < 1024 && 
+                !sidebar.contains(e.target) && 
+                !menuBtn.contains(e.target)) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        // Smooth scrolling for internal navigation
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('View My Work')) {
+                button.addEventListener('click', () => {
+                    // Navigate to projects page
+                    navLinks.forEach(nav => nav.classList.remove('nav-active'));
+                    document.querySelector('[data-page="projects"]').classList.add('nav-active');
+                    
+                    pages.forEach(page => {
+                        page.classList.add('hidden');
+                        page.classList.remove('active');
+                    });
+                    
+                    document.getElementById('projects').classList.remove('hidden');
+                    document.getElementById('projects').classList.add('active');
+                });
+            }
+        });
+
+        // Add typing effect to home page
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize animations when page loads
+        window.addEventListener('load', () => {
+            // Add stagger animation to skill bars
+            const skillBars = document.querySelectorAll('.skill-bar');
+            skillBars.forEach((bar, index) => {
+                bar.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+
+        // Add parallax effect to particles
+        window.addEventListener('scroll', () => {
+            const particles = document.querySelectorAll('.particle');
+            const scrolled = window.pageYOffset;
+            
+            particles.forEach((particle, index) => {
+                const speed = (index + 1) * 0.5;
+                particle.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Music Player Functionality
+        let isPlaying = false;
+        let currentSongIndex = 0;
+        let progressInterval;
+        
+        const songs = [
+            { title: "Kung 'Di Rin Lang Ikaw", duration: "5:02", emoji: "🎸", color: "from-pink-500 to-purple-600" },
+            { title: "Sa Ngalan Ng Pag-Ibig", duration: "4:45", emoji: "💙", color: "from-blue-500 to-cyan-600" },
+            { title: "Huling Sandali", duration: "4:32", emoji: "💚", color: "from-green-500 to-emerald-600" },
+            { title: "Eroplanong Papel", duration: "3:58", emoji: "✈️", color: "from-yellow-500 to-orange-600" },
+            { title: "Dahan", duration: "4:21", emoji: "❤️", color: "from-red-500 to-pink-600" },
+            { title: "Bulong", duration: "4:15", emoji: "🌙", color: "from-purple-500 to-indigo-600" },
+            { title: "Kahit 'Di Mo Alam", duration: "4:38", emoji: "🌊", color: "from-cyan-500 to-blue-600" }
+        ];
+        
+        const playBtn = document.getElementById('playBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const currentSongEl = document.getElementById('currentSong');
+        const totalTimeEl = document.getElementById('totalTime');
+        const currentTimeEl = document.getElementById('currentTime');
+        const progressBar = document.getElementById('progressBar');
+        const currentAlbum = document.getElementById('currentAlbum');
+        const musicCards = document.querySelectorAll('.music-card');
+        
+        // Play/Pause functionality
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            playBtn.textContent = isPlaying ? '⏸️' : '▶️';
+            
+            if (isPlaying) {
+                currentAlbum.classList.remove('paused');
+                startProgress();
+            } else {
+                currentAlbum.classList.add('paused');
+                stopProgress();
+            }
+        });
+        
+        // Previous song
+        prevBtn.addEventListener('click', () => {
+            currentSongIndex = currentSongIndex > 0 ? currentSongIndex - 1 : songs.length - 1;
+            updateCurrentSong();
+        });
+        
+        // Next song
+        nextBtn.addEventListener('click', () => {
+            currentSongIndex = currentSongIndex < songs.length - 1 ? currentSongIndex + 1 : 0;
+            updateCurrentSong();
+        });
+        
+        // Shuffle
+        shuffleBtn.addEventListener('click', () => {
+            currentSongIndex = Math.floor(Math.random() * songs.length);
+            updateCurrentSong();
+            shuffleBtn.style.color = '#ec4899';
+            setTimeout(() => {
+                shuffleBtn.style.color = '';
+            }, 500);
+        });
+        
+        // Update current song display
+        function updateCurrentSong() {
+            const song = songs[currentSongIndex];
+            currentSongEl.textContent = song.title;
+            totalTimeEl.textContent = song.duration;
+            currentTimeEl.textContent = '0:00';
+            progressBar.style.width = '0%';
+            
+            // Update album cover
+            currentAlbum.className = `w-32 h-32 rounded-full bg-gradient-to-br ${song.color} p-1 album-rotate`;
+            currentAlbum.innerHTML = `
+                <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center text-4xl">
+                    ${song.emoji}
+                </div>
+            `;
+            
+            // Update playlist highlighting
+            musicCards.forEach((card, index) => {
+                card.classList.remove('playing');
+                if (index === currentSongIndex) {
+                    card.classList.add('playing');
+                }
+            });
+            
+            if (isPlaying) {
+                startProgress();
+            }
+        }
+        
+        // Progress bar animation
+        function startProgress() {
+            let progress = 0;
+            progressInterval = setInterval(() => {
+                progress += 0.5;
+                if (progress >= 100) {
+                    progress = 0;
+                    nextBtn.click(); // Auto play next song
+                }
+                progressBar.style.width = progress + '%';
+                
+                // Update time display
+                const totalSeconds = timeToSeconds(songs[currentSongIndex].duration);
+                const currentSeconds = Math.floor((progress / 100) * totalSeconds);
+                currentTimeEl.textContent = secondsToTime(currentSeconds);
+            }, 100);
+        }
+        
+        function stopProgress() {
+            clearInterval(progressInterval);
+        }
+        
+        // Time conversion helpers
+        function timeToSeconds(timeStr) {
+            const [minutes, seconds] = timeStr.split(':').map(Number);
+            return minutes * 60 + seconds;
+        }
+        
+        function secondsToTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // Click on playlist items
+        musicCards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                currentSongIndex = index;
+                updateCurrentSong();
+                if (!isPlaying) {
+                    playBtn.click();
+                }
+            });
+        });
+        
+        // Initialize music visualizer animation speed based on playing state
+        function updateVisualizerSpeed() {
+            const waves = document.querySelectorAll('.music-wave');
+            waves.forEach(wave => {
+                if (isPlaying) {
+                    wave.style.animationDuration = '0.8s';
+                } else {
+                    wave.style.animationDuration = '2s';
+                }
+            });
+        }
+        
+        // Update visualizer when play state changes
+        playBtn.addEventListener('click', () => {
+            setTimeout(updateVisualizerSpeed, 100);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'980509514781fec4',t:'MTc1ODA3NDcwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
